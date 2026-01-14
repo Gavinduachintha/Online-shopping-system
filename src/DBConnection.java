@@ -7,7 +7,7 @@ import java.sql.SQLException;
  * and falls back to sensible defaults. Change the defaults or set env vars as needed.
  */
 public class DBConnection {
-    private static final String URL = System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/onlineShopping?useSSL=false&serverTimezone=UTC");
+    private static final String URL = System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/onlineShopping?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true");
     private static final String USER = System.getenv().getOrDefault("DB_USER", "root");
     private static final String PASS = System.getenv().getOrDefault("DB_PASS", "password");
 
