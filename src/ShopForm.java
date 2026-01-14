@@ -9,13 +9,25 @@
  */
 public class ShopForm extends javax.swing.JFrame {
 
+    private int userId; // Store logged-in user ID
     Grocery rice = new Grocery("Rice", 5);
     Electronic laptop = new Electronic("Laptop", 5);
     Clothes shirt = new Clothes("Shirt", 5);
+    
     /**
-     * Creates new form ShopForm
+     * Creates new form ShopForm with userId
+     */
+    public ShopForm(int userId) {
+        this.userId = userId;
+        initComponents();
+        updateLabels();
+    }
+    
+    /**
+     * Creates new form ShopForm without userId (for backward compatibility)
      */
     public ShopForm() {
+        this.userId = -1; // Default value when no user is logged in
         initComponents();
         updateLabels();
     }

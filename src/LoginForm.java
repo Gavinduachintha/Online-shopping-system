@@ -9,7 +9,7 @@
  */
 public class LoginForm extends javax.swing.JFrame {
 
-    User user = new User();
+    private UserDAO userDAO = new UserDAO();
     /**
      * Creates new form LoginForm
      */
@@ -134,11 +134,18 @@ public class LoginForm extends javax.swing.JFrame {
         String u = txtUsername.getText();
         String p = new String(txtPassword.getPassword());
 
-        if (user.login(u, p)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Login Successful");
-            new ShopForm().setVisible(true);
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Login Failed");
+        try {
+            Integer userId = userDAO.authenticate(u, p);
+            if (userId != null) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Login Successful");
+                new ShopForm(userId).setVisible(true);
+                this.dispose(); // Close login form after successful login
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Login Failed: Invalid username or password", "Login Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
         }
     }//GEN-LAST:event_btnLoginActionPerformed
 
