@@ -6,6 +6,10 @@ import java.sql.SQLException;
 public class UserDAO {
     /**
      * Returns user_id if authentication succeeds, otherwise null.
+     * 
+     * SECURITY NOTE: This implementation uses plain text password comparison.
+     * For production use, implement password hashing (e.g., BCrypt, Argon2)
+     * by hashing passwords before storage and comparing hashed values during authentication.
      */
     public Integer authenticate(String username, String password) throws SQLException {
         String sql = "SELECT user_id FROM users WHERE username = ? AND password = ?";

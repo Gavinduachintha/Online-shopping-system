@@ -1,6 +1,9 @@
 -- Online Shopping System Database Schema
 -- Database: onlineShopping
 -- This file should be run after creating the database: CREATE DATABASE onlineShopping;
+--
+-- SECURITY NOTE: This schema uses plain text passwords for simplicity.
+-- For production use, implement password hashing (e.g., BCrypt, Argon2) before storing passwords.
 
 -- Drop tables if they exist (for fresh setup)
 DROP TABLE IF EXISTS order_details;

@@ -145,7 +145,8 @@ public class LoginForm extends javax.swing.JFrame {
             }
         } catch (java.sql.SQLException ex) {
             javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-            ex.printStackTrace();
+            // In production, use proper logging framework instead of printStackTrace
+            System.err.println("Database error during login: " + ex.getMessage());
         }
     }//GEN-LAST:event_btnLoginActionPerformed
 
